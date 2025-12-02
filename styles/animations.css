@@ -1,0 +1,182 @@
+/* Animations CSS */
+
+/* Base Transition */
+.fade-in,
+.fade-in-up,
+.slide-in-left,
+.slide-in-right,
+.pop-in,
+.scale-in,
+.staggered-fade-in-up,
+.staggered-slide-up {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: opacity, transform;
+}
+
+.fade-in.visible,
+.fade-in-up.visible,
+.slide-in-left.visible,
+.slide-in-right.visible,
+.pop-in.visible,
+.scale-in.visible,
+.staggered-fade-in-up.visible,
+.staggered-slide-up.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Fade In - handled by base transition */
+
+/* Fade In Up */
+.fade-in-up {
+    transform: translateY(30px);
+}
+
+/* Slide In Left */
+.slide-in-left {
+    transform: translateX(-50px);
+}
+
+/* Slide In Right */
+.slide-in-right {
+    transform: translateX(50px);
+}
+
+/* Pop In */
+.pop-in {
+    transform: scale(0.8);
+    transition: opacity 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pop-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Staggered Delays */
+.delay-050 {
+    transition-delay: 50ms;
+}
+
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-150 {
+    transition-delay: 150ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+.delay-400 {
+    transition-delay: 400ms;
+}
+
+.delay-500 {
+    transition-delay: 500ms;
+}
+
+/* Parallax Hero */
+.parallax-wrapper {
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    will-change: transform;
+}
+
+/* Scale on Hover */
+.scale-on-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scale-on-hover:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Horizontal Scroll Snap */
+.horizontal-scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    -webkit-overflow-scrolling: touch;
+}
+
+.horizontal-scroll-item {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+}
+
+@media (min-width: 768px) {
+    .horizontal-scroll-item {
+        flex: 0 0 40%;
+    }
+}
+
+/* Bounce Animation for CTA */
+@keyframes bounce-subtle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.bounce-hover:hover {
+    animation: bounce-subtle 1s infinite;
+}
+
+/* Slow Zoom In Background */
+.slow-zoom-in {
+    transition: transform 10s ease;
+}
+
+.slow-zoom-in:hover,
+.slow-zoom-in.visible {
+    transform: scale(1.05);
+}
+
+/* Accordion Transitions */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    /* Adjust as needed */
+    padding-top: 1rem;
+}
+
+.faq-question span {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-question span {
+    transform: rotate(45deg);
+}

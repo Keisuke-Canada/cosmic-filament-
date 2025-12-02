@@ -1,0 +1,392 @@
+/*
+   Premium Design System
+   Theme: "Canadian Trust & Warmth" - Deep Blue, Maple Gold, Ocean Gray, Emerald Green
+   Design Guide: Complete Version
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+JP:wght@400;700&display=swap');
+
+:root {
+    /* Colors */
+    --color-primary: #0B5D51;
+    --hero-bg-image: url('../assets/images/hero_victoria_sunset3.jpg');
+    --bg-why: url('../assets/images/home_why_us.jpg');
+
+    /* Global Gradient */
+    --bg-global: linear-gradient(to bottom, #F7F9FA 0%, #EFF3F4 50%, #E8EEF0 100%);
+
+    /* Spacing */
+    --spacing-container: 1200px;
+    --spacing-padding-x: 20px;
+    --spacing-gap-grid: 40px;
+
+    /* Shadows (Softer) */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+    /* SNS Card Shadow */
+    --shadow-strong: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+    --color-secondary: #EAF5F3;
+    /* Updated Secondary (Why Section) */
+
+    --color-accent: #D97706;
+
+    --color-divider: #E7EEF3;
+
+    --color-background: #ffffff;
+    --color-surface: #f8fafc;
+    --color-border: #e2e8f0;
+
+    --color-text-main: #334144;
+
+    /* Proof Section (Strength Overhaul) */
+    /* This section seems to be misplaced, it should be outside :root */
+    /* .section-proof {
+        padding: 80px 0;
+        background: radial-gradient(circle at top left, #E7F3FF 0, #FFFFFF 55%);
+    }
+
+    .section-proof .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-proof h2 {
+        text-align: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #0A2A43;
+        margin-bottom: 16px;
+    }
+
+    .proof-lead {
+        max-width: 780px;
+        margin: 0 auto 36px;
+        text-align: center;
+        font-size: 0.98rem;
+        line-height: 1.9;
+        color: #13334A;
+    } */
+
+    --color-text-muted: #64748b;
+
+    /* Typography */
+    --font-sans: 'Noto Sans JP',
+        sans-serif;
+    /* Unified Font */
+    --font-heading: 'Noto Sans JP',
+        sans-serif;
+
+    /* Spacing (Increased significantly) */
+    --spacing-container: 1280px;
+    --spacing-section: 120px;
+    /* 100-140px range */
+    --spacing-gap-section: 80px;
+    --spacing-gap-grid: 40px;
+
+    /* Shadows */
+    --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.1);
+    /* SNS Card Shadow */
+    --shadow-strong: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+        0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-cta: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* CTA Button Shadow */
+
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 12px;
+    /* Standard radius */
+    --radius-lg: 20px;
+    /* Card/Section radius */
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-base: all 0.3s ease;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+/* Global Typography & Alignment */
+body {
+    font-family: var(--font-sans);
+    background-color: transparent;
+    /* Transparent for slideshow */
+    color: var(--color-text-main);
+    line-height: 1.8;
+    font-size: 16px;
+    text-align: center;
+    /* Global Center Alignment */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Rules */
+p {
+    max-width: 760px;
+    /* Optimal readability */
+    margin-bottom: 1.5rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: #0A3A42;
+    /* Updated Heading Color */
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    /* 0.5-1.0px approx */
+    margin-bottom: 24px;
+    /* Heading bottom spacing */
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 44px);
+}
+
+h2 {
+    font-size: clamp(28px, 4vw, 32px);
+}
+
+h3 {
+    font-size: clamp(22px, 3vw, 24px);
+}
+
+h4,
+h5,
+h6 {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    /* Medium */
+    font-size: 16px;
+    color: var(--color-text-heading);
+    margin-bottom: var(--spacing-sm);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+}
+
+button,
+.btn {
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    /* SemiBold */
+    letter-spacing: 1px;
+    border: none;
+    background: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Utilities */
+.container {
+    width: 92%;
+    /* Mobile default */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 88%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 100%;
+        max-width: 1200px;
+    }
+}
+
+.section-padding {
+    padding: var(--spacing-xl) 0;
+    /* 100px */
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+.bg-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverted);
+}
+
+.bg-surface {
+    background-color: var(--color-bg-surface);
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background-color: var(--color-divider);
+    margin: 64px 0;
+    width: 100%;
+}
+
+/* Premium Gradients */
+.gradient-text {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #475569 100%);
+    -webkit-background-clip: text;
+    --webkit-text-fill-color: transparent;
+}
+
+.gradient-bg {
+
+    /* Why Section Re-Refinement */
+    .section-hero {
+        margin-bottom: 0;
+    }
+
+    .section-why {
+        padding: 72px 0;
+        background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 80%);
+        margin-top: -8px;
+        /* Smooth transition from Hero */
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section-why.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .section-why .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-why h2 {
+        text-align: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #0A2A43;
+        margin-bottom: 18px;
+    }
+
+    .why-lead {
+        max-width: 780px;
+        margin: 0 auto 36px;
+        text-align: center;
+        font-size: 0.98rem;
+        line-height: 1.9;
+        color: #13334A;
+    }
+
+    .why-points {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 24px auto 0;
+        max-width: 760px;
+    }
+
+    .why-points div {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid #D0E2F2;
+        background-color: #ffffff;
+        font-size: 0.85rem;
+        color: #0A2A43;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+        .why-points div {
+            white-space: normal;
+            text-align: center;
+        }
+    }
+
+    .why-link-to-services {
+        margin-top: 24px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #37516A;
+    }
+
+    .why-link-to-services a {
+        color: #0A7CC4;
+        font-weight: 600;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+.why-link-to-services {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #37516A;
+}
+
+.why-link-to-services a {
+    color: #0A7CC4;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(10, 124, 196, 0.25);
+}
+
+.why-link-to-services a:hover {
+    opacity: 0.85;
+}
+
+/* Reasons Section */
+.section-reasons {
+    padding: 72px 0;
+    background-color: #ffffff;
+}
+
+.section-reasons h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0A2A43;
+    margin-bottom: 16px;
+}
+
+.reasons-lead {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-align: center;
+    font-size: 0.98rem;
+    line-height: 1.9;
+    color: #13334A;
+}
+
+```

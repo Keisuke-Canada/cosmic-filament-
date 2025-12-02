@@ -1,0 +1,361 @@
+/* Layout & Components */
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-divider);
+    transition: var(--transition-smooth);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--color-text-main);
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+}
+
+/* Buttons - Moved to components.css mostly, but keeping base here if needed or removing if redundant. 
+   Actually, let's keep specific layout related button styles if any, but the main button styles are in components.css or global.css.
+   The previous layout.css had button styles, let's defer to components.css for the main styles to avoid duplication.
+   We will keep the structure but remove the conflicting definitions.
+*/
+
+/* Hero Section */
+/* Hero Section Refinement */
+position: relative;
+height: 60vh;
+/* Adjust height as needed */
+min-height: 400px;
+width: 100%;
+overflow: hidden;
+background: transparent;
+/* Remove static image */
+margin-bottom: 0;
+}
+
+.hero-content-block {
+    position: relative;
+    z-index: 10;
+    margin-top: -60px;
+    /* Overlap slightly or just sit below? User said "Hero画像のすぐ下" (Immediately below) */
+    margin-bottom: 60px;
+    padding: 0 20px;
+}
+
+.hero-text-box {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.hero-text-box h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0A2A43;
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+.hero-text-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #13334A;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.hero-buttons-new {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-hero-primary {
+    background-color: #00C300;
+    /* LINE Green */
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    transition: opacity 0.3s;
+    min-width: 220px;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-hero-secondary {
+    background-color: #FFFFFF;
+    color: #00C300;
+    border: 2px solid #00C300;
+    font-weight: 700;
+    padding: 14px 38px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-hero-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-hero-secondary:hover {
+    background-color: #F0FFF0;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 50vh;
+    }
+
+    .hero-content-block {
+        margin-top: -40px;
+    }
+
+    .hero-text-box {
+        padding: 32px 20px;
+    }
+
+    .hero-text-box h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-buttons-new {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .btn-hero-primary,
+    .btn-hero-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Why Section Refinement */
+.why-section {
+    padding: 80px 16px 80px 16px;
+    /* Background handled by .section-bg-anim */
+    border-bottom: 1px solid #d4e2ea;
+    text-align: center;
+}
+
+@keyframes subtleGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.why-title {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #003366;
+}
+
+.why-strong {
+    font-weight: 700;
+    color: #001a33;
+}
+
+.why-lead {
+    text-align: center;
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: #13334A;
+    /* Inherit or specific? User didn't specify, but good to ensure visibility */
+}
+
+.why-body {
+    text-align: left;
+    max-width: 720px;
+    margin: 0 auto 8px auto;
+    line-height: 1.7;
+    color: #37465A;
+    /* Matching other body text colors roughly */
+}
+
+@media (max-width: 768px) {
+    .why-section {
+        padding: 40px 16px 48px 16px;
+    }
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-line {
+    background-color: #00B14F;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 14px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+}
+
+.btn-line:hover {
+    opacity: 0.9;
+    color: #ffffff;
+}
+
+.btn-diagnosis {
+    background-color: #0A2A43;
+    color: white;
+    font-weight: 600;
+    padding: 14px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+}
+
+.btn-diagnosis:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+/* Diagnosis Card (Floating) */
+.diagnosis-card {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 350px;
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium);
+    z-index: 2;
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .diagnosis-card {
+        display: block;
+    }
+}
+
+/* Cards - Basic Layout */
+.card {
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    /* Specific padding */
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    /* Feature block shadow on hover */
+    transform: translateY(-4px);
+}
+
+/* Grid Systems */
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-gap-card);
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-gap-card);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+@media (min-width: 992px) {
+    .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverted);
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+}
